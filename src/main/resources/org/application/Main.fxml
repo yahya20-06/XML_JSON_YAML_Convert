@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.SplitPane?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="org.application.Controller"
+            prefWidth="950" prefHeight="600"
+            style="-fx-background-color: #f4f6f8;">
+
+    <padding>
+        <Insets top="15" right="15" bottom="15" left="15"/>
+    </padding>
+
+    <top>
+        <VBox spacing="12">
+            <BorderPane.margin>
+                <Insets bottom="12"/>
+            </BorderPane.margin>
+            <Label text="Convertisseur XML / JSON / YAML"
+                   style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #1f2d3d;"/>
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Label text="Type de conversion :"/>
+                <ComboBox fx:id="modeSelector" prefWidth="220"/>
+                <Button text="Convertir" onAction="#handleConvert" defaultButton="true"/>
+                <Button text="Effacer" onAction="#handleClear"/>
+            </HBox>
+        </VBox>
+    </top>
+
+    <center>
+        <SplitPane dividerPositions="0.5">
+            <VBox spacing="6" style="-fx-padding: 8;">
+                <Label text="Document source" style="-fx-font-weight: bold;"/>
+                <TextArea fx:id="inputText" VBox.vgrow="ALWAYS"
+                          promptText="Collez votre XML ou JSON ici"
+                          style="-fx-font-family: 'Consolas'; -fx-font-size: 13px;"/>
+            </VBox>
+            <VBox spacing="6" style="-fx-padding: 8;">
+                <Label text="Résultat" style="-fx-font-weight: bold;"/>
+                <TextArea fx:id="outputText" VBox.vgrow="ALWAYS" editable="false"
+                          promptText="Le résultat apparaîtra ici"
+                          style="-fx-font-family: 'Consolas'; -fx-font-size: 13px;"/>
+            </VBox>
+        </SplitPane>
+    </center>
+</BorderPane>
